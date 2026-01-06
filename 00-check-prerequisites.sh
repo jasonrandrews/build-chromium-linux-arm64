@@ -8,6 +8,12 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
+# Parse arguments
+AUTO_MODE=false
+if [[ "$1" == "--auto" ]]; then
+    AUTO_MODE=true
+fi
+
 echo "========================================="
 echo "Chromium ARM64 Build - Prerequisites Check"
 echo "========================================="
