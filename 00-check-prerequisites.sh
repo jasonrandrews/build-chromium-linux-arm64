@@ -96,6 +96,29 @@ else
     ((ERRORS++))
 fi
 
+# Check 7: Git configuration
+echo -n "Checking Git configuration... "
+if ! git config --global user.name >/dev/null 2>&1 || ! git config --global user.email >/dev/null 2>&1; then
+    if [[ "$AUTO_MODE" == "true" ]]; then
+        echo -e "${YELLOW}⚠ Not configured, setting defaults for auto mode${NC}"
+        git config --global user.name "Chromium Builder" 2>/dev/null || true
+        git config --global user.email "builder@localhost" 2>/dev/null || true
+        echo -e "${GREEN}✓ Git configured with defaults${NC}"
+    else
+        echo -e "${YELLOW}⚠ Git user configuration required${NC}"
+        echo "Git user.name and user.email must be configured for depot_tools to work."
+        read -p "Enter your name: " git_name
+        read -p "Enter your email: " git_email
+        git config --global user.name "$git_name"
+        git config --global user.email "$git_email"
+        echo -e "${GREEN}✓ Git configured${NC}"
+    fi
+else
+    GIT_NAME=$(git config --global user.name)
+    GIT_EMAIL=$(git config --global user.email)
+    echo -e "${GREEN}✓ Configured as $GIT_NAME <$GIT_EMAIL>${NC}"
+fi
+
 # Summary
 echo ""
 echo "========================================="

@@ -3,7 +3,7 @@ set -e
 
 CHROMIUM_DIR="${CHROMIUM_DIR:-$HOME/chromium-src}"
 NODE_DIR="$CHROMIUM_DIR/src/third_party/node/linux"
-NODE_VERSION="v24.11.1"
+NODE_VERSION="v24.12.0"
 
 cd "$NODE_DIR"
 
